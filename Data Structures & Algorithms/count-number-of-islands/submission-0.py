@@ -1,24 +1,36 @@
 class Solution:
     def numIslands(self, grid: List[List[str]]) -> int:
+        ROW = len(grid)
+        COL = len(grid[0])
+
+        visited = set()
+
         res = 0
-
-        COL = len(grid)
-        ROW = len(grid[0])
-
-        def dfs(i, j):
-            if i < 0 or j < 0 or i >= COL or j >= ROW or grid[i][j] == "0":
+        def search(r, c):
+            if r < 0 or c < 0 or r > ROW - 1 or c > COL-1 or grid[r][c] == "0":
                 return
 
-            grid[i][j] = "0"
-            dfs(i + 1, j)
-            dfs(i - 1, j)
-            dfs(i, j + 1)
-            dfs(i, j - 1)
+            if grid[r][c] == "1":
+                grid[r][c] = "0"
 
-        for i in range(COL):
-            for j in range(ROW):
-                if grid[i][j] == "1":
-                    dfs(i, j)
+            visited.add((r,c))
+
+            search(r + 1, c)
+            search(r - 1, c)
+            search(r, c + 1)
+            search(r, c - 1)
+
+
+
+        for r in range(ROW):
+            for c in range(COL):
+                if (r,c) not in visited and grid[r][c] == "1":
+                    search(r,c)
                     res += 1
 
         return res
+
+
+
+        
+        
