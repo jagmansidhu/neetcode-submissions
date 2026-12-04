@@ -1,23 +1,21 @@
 class Solution:
     def kClosest(self, points: List[List[int]], k: int) -> List[List[int]]:
-        # kth 
-        # do i do the euclidean distance first put into the list and then heapify?
-        # map ? that take all keys and hepify them
-        # once we find the one we want we do map[x] 
+        cur_math = []
 
-        r = []
-        for l in points:
-            x1 = l[0]
-            y1 = l[1]
-            m = math.sqrt(x1**2 + y1**2)
-            r.append((m, l))
+        for x,y in points:
+
+            m = math.sqrt(x**2 + y**2)
+
+            cur_math.append((m, [x,y]))
+
+
+        heapq.heapify(cur_math)
+        print(cur_math)
 
         res = []
-        heapq.heapify(r)
 
-        while k != 0 and r:
-            size, points = heapq.heappop(r)
-            res.append(points)
-            k -= 1
+        while k != 0:
+            res.append(heapq.heappop(cur_math)[1])
+            k-=1
 
         return res
